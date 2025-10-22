@@ -1,10 +1,141 @@
 {
-    "user": [
-        {
-            "id": 1,
-            "name": "Emmanuel Oluwaseyi Fortress",
-            "email": "seyifortress@gmail.com",
-            "stack": "MERN Stack Technologies"
+  "strings": [
+    {
+      "id": "3062ac8eb644decce319fc21e646a5abef3fa2a4f469bfc19472b34fd8c85b4a",
+      "value": "string to analyse",
+      "properties": {
+        "length": 17,
+        "isPalindrome": false,
+        "uniqueCharacters": 12,
+        "wordCount": 3,
+        "sha256Hash": "3062ac8eb644decce319fc21e646a5abef3fa2a4f469bfc19472b34fd8c85b4a",
+        "characterFrequencyMap": {
+          "s": 2,
+          "t": 2,
+          "r": 1,
+          "i": 1,
+          "n": 2,
+          "g": 1,
+          " ": 2,
+          "o": 1,
+          "a": 2,
+          "l": 1,
+          "y": 1,
+          "e": 1
         }
-    ]
+      },
+      "timestamp": "2025-10-22T14:40:32.386Z"
+    },
+    {
+      "id": "dc91280cb1503ce94c3fa865c6ce0c1075fa72a6ee13c4e09fe03853756d20e0",
+      "value": "ITS A DIESEL THING!",
+      "properties": {
+        "length": 19,
+        "isPalindrome": false,
+        "uniqueCharacters": 12,
+        "wordCount": 4,
+        "sha256Hash": "dc91280cb1503ce94c3fa865c6ce0c1075fa72a6ee13c4e09fe03853756d20e0",
+        "characterFrequencyMap": {
+          "I": 3,
+          "T": 2,
+          "S": 2,
+          " ": 3,
+          "A": 1,
+          "D": 1,
+          "E": 2,
+          "L": 1,
+          "H": 1,
+          "N": 1,
+          "G": 1,
+          "!": 1
+        }
+      },
+      "timestamp": "2025-10-22T14:45:11.663Z"
+    },
+    {
+      "id": "475cab1b7b000794df960696d5baebaa30ff801812d51fe502579fbeec4b3d18",
+      "value": "NURSES RUN",
+      "properties": {
+        "length": 10,
+        "isPalindrome": true,
+        "uniqueCharacters": 6,
+        "wordCount": 2,
+        "sha256Hash": "475cab1b7b000794df960696d5baebaa30ff801812d51fe502579fbeec4b3d18",
+        "characterFrequencyMap": {
+          "N": 2,
+          "U": 2,
+          "R": 2,
+          "S": 2,
+          "E": 1,
+          " ": 1
+        }
+      },
+      "timestamp": "2025-10-22T14:47:18.343Z"
+    },
+    {
+      "id": "88948fe777fb74a1c7fc5fb6fd190d0367b8e299b331a046bacb7e27dbd8815a",
+      "value": "you will not understand!!!",
+      "properties": {
+        "length": 26,
+        "isPalindrome": false,
+        "uniqueCharacters": 15,
+        "wordCount": 4,
+        "sha256Hash": "88948fe777fb74a1c7fc5fb6fd190d0367b8e299b331a046bacb7e27dbd8815a",
+        "characterFrequencyMap": {
+          "y": 1,
+          "o": 2,
+          "u": 2,
+          " ": 3,
+          "w": 1,
+          "i": 1,
+          "l": 2,
+          "n": 3,
+          "t": 2,
+          "d": 2,
+          "e": 1,
+          "r": 1,
+          "s": 1,
+          "a": 1,
+          "!": 3
+        }
+      },
+      "timestamp": "2025-10-22T14:49:08.938Z"
+    },
+    {
+      "id": "e57419ac54c5dc005544a90592a940f9cebaf73812b2bd5292198880a363ab6d",
+      "value": "080080808080",
+      "properties": {
+        "length": 12,
+        "isPalindrome": false,
+        "uniqueCharacters": 2,
+        "wordCount": 1,
+        "sha256Hash": "e57419ac54c5dc005544a90592a940f9cebaf73812b2bd5292198880a363ab6d",
+        "characterFrequencyMap": {
+          "0": 7,
+          "8": 5
+        }
+      },
+      "timestamp": "2025-10-22T14:52:40.090Z"
+    },
+    {
+      "id": "70751146d46ce9b777e73c4a45b3d59c1efeb2253322a6b45857f1fc440b208a",
+      "value": "madaM 'd' madaM",
+      "properties": {
+        "length": 15,
+        "isPalindrome": true,
+        "uniqueCharacters": 6,
+        "wordCount": 3,
+        "sha256Hash": "70751146d46ce9b777e73c4a45b3d59c1efeb2253322a6b45857f1fc440b208a",
+        "characterFrequencyMap": {
+          "m": 2,
+          "a": 4,
+          "d": 3,
+          "M": 2,
+          " ": 2,
+          "'": 2
+        }
+      },
+      "timestamp": "2025-10-22T14:54:10.797Z"
+    }
+  ]
 }

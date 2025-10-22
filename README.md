@@ -1,85 +1,109 @@
-# dynamic_profile_endpoint
+﻿# String Analyzer Service
 
-A simple RESTful API endpoint was built that returns my profile information along with a dynamic cat fact fetched from an external API.
+Small Express service that analyzes strings, stores their properties in a local json-server (data/db.json), and exposes endpoints to create, query and delete analyzed strings.
 
-This task validates my ability to consume third-party APIs, format JSON responses, and return dynamic data.
+This README shows how to set up and run the project locally on Windows PowerShell, lists project dependencies, and describes the environment variables the app supports.
 
-<!-- Commands to run locally (PowerShell): -->
+## Requirements
 
-npm install // Install dependencies
+- Node.js 18+ (recommended)
+- npm (comes with Node.js)
+- PowerShell (Windows) or any POSIX-compatible shell
 
-npm run json-server // Start only the JSON data server (serves db.json at http://localhost:4001)
+## Quick setup (PowerShell)
 
-npm run dev
-
-# This runs: nodemon server/index.js
-
-# Or run in production mode:
-
-npm start
-
-# This runs: node server/index.js
-
-<!-- Start both concurrently (recommended for dev): -->
-
-npm run start:all
-
-# This uses concurrently to run json-server and nodemon together
-
-<!-- Verify the endpoint: -->
-
-JSON server user resource: http://localhost:4001/user/1
-Combined API endpoint: http://localhost:7000/api/me (default PORT set in code or via env — see below)
-
-<!-- Dependencies (from package.json): -->
-
-npm install
-
-# or, to install production deps only (recommended):
-
-npm install --omit=dev
-
-# In CI (faster, reproducible):
-
-npm ci --omit=dev
-
-You can also run the repository's helper script:
+Open PowerShell in the project root and run:
 
 ```powershell
-npm run install:prod
+# Install all dependencies (dev + prod)
+npm install
+
+# Start the JSON data server (serves data/db.json at http://localhost:4001)
+npm run json-server
 ```
 
-<!-- Environment variables: -->
+In a separate PowerShell window (or use the concurrently script below) run:
 
-JSON_SERVER_URL=http://localhost:4001/user/1
-PORT=4000 // Example .env (copy into the repo root)
+```powershell
+# Start the API server in development (nodemon)
+npm run dev
 
-<!-- Dependencies used (from package.json) -->
+# Or run both JSON server + API together (recommended for development)
+npm run start:all
+```
 
-Runtime dependencies:
-axios — HTTP client used to fetch the external cat fact in getUserProfile.
-cors — enabled in app.
-express — the web framework used by app and started in index.js.
+## Scripts
 
-Dev / tooling dependencies:
-dotenv — loaded via import "dotenv/config" in express.js to read environment variables from .env.
-nodemon — used for development (npm run dev).
+- `npm run json-server` — start json-server on port 4001
+- `npm run dev` — start the API server (nodemon server/index.js)
+- `npm start` — start both using concurrently (production-like)
+- `npm run start:all` — concurrently start json-server and dev server
 
-<!-- How to install -->
+## Endpoints (examples)
 
-Installing everything listed in package.json:
-npm install
+- `POST /api/strings` — create an analysed string (body: { "value": "some text" })
+- `GET /api/strings` — list all strings; accepts query params: isPalindrome, minLength, maxLength, wordCount, containsCharacter
+- `GET /api/strings/:stringValue` — get a specific string by value or id (sha256); returns the first match
+- `GET /api/strings/filter-by-natural-language?query=...` — interpret a natural-language query to filters
+- `DELETE /api/strings/:stringValue` — delete a string by value (first match)
 
-To install dependencies individually:
-npm install axios cors expressnpm install --save-dev dotenv nodemon
+Adjust host/port depending on environment variables (below).
 
-To connect your Express server to the local JSON Server database:
-npm install --save-dev json-server concurrently
+## Environment variables
 
-Environment variables:
-The project expects a PORT variable (see .env and import "dotenv/config" in server/express.js).
+Create a `.env` file in the repository root to override defaults. Supported variables:
 
-Example .env content in this workspace:
-PORT=4000
-The server reads the port in index.js:
-If $PORT is set, the app listens on that port; otherwise it defaults to 7000.
+- `PORT` — port the Express API will listen on (default: 7000)
+- `JSON_SERVER_URL` — full URL to the json-server resource root (default: `http://localhost:4001/strings`)
+
+Example `.env`:
+
+```
+PORT=7000
+JSON_SERVER_URL=http://localhost:4001/strings
+```
+
+Notes:
+
+- The default json-server port is 4001; the code expects a `/strings` resource (data/db.json should contain a `strings` array).
+- You can point `JSON_SERVER_URL` to another json-server or test fixture for integration testing.
+
+## Dependencies
+
+Dependencies are declared in `package.json`. Key dependencies used by the app:
+
+- `axios` — HTTP client used to call json-server and external APIs
+- `express` — web framework
+- `cors` — middleware for CORS
+- `json-server` — local dev data server (script)
+- `concurrently` — run multiple scripts in parallel for development
+
+Dev dependencies include:
+
+- `dotenv` — environment variable loader (imported via `dotenv/config`)
+- `nodemon` — development server auto-reload
+
+To install production dependencies only:
+
+```powershell
+npm install --omit=dev
+```
+
+To install dev + prod (default):
+
+```powershell
+npm install
+```
+
+## Notes and suggestions
+
+- The controller maps stored timestamp fields to `created_at` when returning a specific record. If you prefer the DB to contain `created_at` explicitly, modify `createAnalysedString` to add `created_at` before posting to json-server.
+- When testing locally, use the `npm run start:all` or run `npm run json-server` and `npm run dev` in separate terminals.
+- Tests are not included — consider adding a small integration test that posts a string and then retrieves it by id and by value.
+
+## Troubleshooting
+
+- If `npm run json-server` fails, ensure `json-server` is installed (check `node_modules/.bin`) or run `npx json-server --watch data/db.json --port 4001`.
+- If ports collide, adjust `PORT` or `JSON_SERVER_URL` in your `.env`.
+
+---
